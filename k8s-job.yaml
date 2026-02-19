@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tinycollective-demo
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: tinycollective
+          image: tinycollective:latest
+          imagePullPolicy: Never
+          command: ["python", "tinycollective.py", "4", "demo"]
+          resources:
+            limits:
+              memory: "1Gi"
+              cpu: "2"
